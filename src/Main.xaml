@@ -1,0 +1,214 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="映词 · 中文字幕助手" WindowStyle="None" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+    Width="716" Height="636" FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#F1F2FA"
+    Background="#12141C" AllowDrop="True" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Hint" Color="#A3A7BA"/>
+    <SolidColorBrush x:Key="Accent" Color="#BBB2FF"/>
+    <LinearGradientBrush x:Key="Primary" StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Offset="0" Color="#8F76FF"/><GradientStop Offset="1" Color="#6653E8"/>
+    </LinearGradientBrush>
+    <Style TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#E9E9F6"/>
+      <Setter Property="Background" Value="#292C3A"/><Setter Property="BorderBrush" Value="#404254"/>
+      <Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="15,7"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Body" Background="{TemplateBinding Background}" CornerRadius="8"
+                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+              <Grid>
+                <Border x:Name="Over" CornerRadius="7"/>
+                <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Over" Property="Background" Value="#14FFFFFF"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Over" Property="Background" Value="#24000000"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Body" Property="BorderBrush" Value="#C6C1FF"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Body" Property="Opacity" Value="0.47"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Flat" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Foreground" Value="{StaticResource Accent}"/><Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Padding" Value="10,6"/>
+    </Style>
+    <Style x:Key="Action" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{StaticResource Primary}"/><Setter Property="BorderBrush" Value="#55D5CCFF"/>
+      <Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="DemiBold"/>
+    </Style>
+    <Style TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#ACB0C2"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border Name="Segment" Background="Transparent" BorderThickness="1" CornerRadius="6">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Segment" Property="Background" Value="#252737"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Segment" Property="Background" Value="#3A345C"/>
+                <Setter TargetName="Segment" Property="BorderBrush" Value="#61558D"/>
+                <Setter Property="Foreground" Value="#D3CDFF"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Segment" Property="BorderBrush" Value="#B2A7FF"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Viewbox Stretch="Uniform">
+    <Border Width="716" Height="636" BorderThickness="1" BorderBrush="#353746" Background="#13151D">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="70"/><RowDefinition Height="245"/><RowDefinition Height="20"/>
+          <RowDefinition Height="195"/><RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid x:Name="TitleBar" Background="Transparent" Margin="0,0,12,0">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="29,0,0,0">
+            <Border x:Name="Logo" Background="{StaticResource Primary}" Width="33" Height="33" CornerRadius="9">
+              <Canvas Width="24" Height="24">
+                <Path Stroke="White" StrokeThickness="1.8" StrokeLineJoin="Round" Data="M3,4.5 L21,4.5 Q22,4.5 22,6 L22,17 Q22,18.5 20,18.5 L10,18.5 L6,22 L6,18.5 L3,18.5 Q2,18.5 2,17 L2,6 Q2,4.5 3,4.5 Z"/>
+                <Path Stroke="White" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M6,10 L12,10 M14,10 L18,10 M6,14 L9,14 M11,14 L18,14"/>
+              </Canvas>
+            </Border>
+            <TextBlock Text="映词" FontSize="21" FontWeight="Bold" VerticalAlignment="Center" Margin="11,0,0,0"/>
+            <Border Background="#40424E" Width="1" Height="16" Margin="15,0"/>
+            <TextBlock Text="中文字幕助手" Foreground="#BBBECD" FontSize="14" VerticalAlignment="Center"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Ellipse x:Name="ReadyDot" Width="7" Height="7" Fill="#63D8BC" VerticalAlignment="Center"/>
+            <TextBlock x:Name="ReadyText" Text="离线就绪" VerticalAlignment="Center" FontSize="12" Foreground="#B5BCCF" Margin="8,0,13,0"/>
+            <Button x:Name="Help" Style="{StaticResource Flat}" ToolTip="使用说明" Foreground="#B4B7CA" FontFamily="Segoe MDL2 Assets" Content="&#xE897;" FontSize="16"/>
+            <Border Width="1" Height="16" Margin="7,0" Background="#353745"/>
+            <Button x:Name="Minimize" Style="{StaticResource Flat}" ToolTip="最小化" FontFamily="Segoe MDL2 Assets" Content="&#xE921;" FontSize="12" Foreground="#D2D4E0" Width="38"/>
+            <Button x:Name="Close" Style="{StaticResource Flat}" ToolTip="关闭" FontFamily="Segoe MDL2 Assets" Content="&#xE8BB;" FontSize="12" Foreground="#D2D4E0" Width="38"/>
+          </StackPanel>
+        </Grid>
+        <Grid Grid.Row="1" Margin="29,0">
+          <Border CornerRadius="16">
+            <Border.Background>
+              <RadialGradientBrush Center="0.5,0.24" GradientOrigin="0.5,0.24" RadiusX="0.59" RadiusY="1.06">
+                <GradientStop Color="#2B284A" Offset="0"/><GradientStop Color="#1B1C2B" Offset="1"/>
+              </RadialGradientBrush>
+            </Border.Background>
+          </Border>
+          <Rectangle Name="Outline" Stroke="#62578E" StrokeThickness="1.4" RadiusX="15" RadiusY="15" StrokeDashArray="5,4"/>
+          <Grid x:Name="Drop" Background="Transparent" Cursor="Hand">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+              <Canvas Width="242" Height="77" Margin="0,0,0,9">
+                <Path x:Name="Wave" Stroke="#8173CD" Opacity="0.68" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                <Border Canvas.Left="87" Canvas.Top="9" Width="72" Height="52" CornerRadius="9" Background="#4B4380" BorderBrush="#7B70CD" BorderThickness="1" RenderTransformOrigin="0.5,0.5">
+                  <Border.RenderTransform><RotateTransform Angle="10"/></Border.RenderTransform>
+                </Border>
+                <Border Canvas.Left="82" Canvas.Top="12" Width="71" Height="53" CornerRadius="10" BorderBrush="#C4BDFF" BorderThickness="1.5" RenderTransformOrigin=".5,.5">
+                  <Border.RenderTransform><RotateTransform Angle="-6"/></Border.RenderTransform>
+                  <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0.7,1">
+                      <GradientStop Color="#B6AAFF" Offset="0"/><GradientStop Color="#7862EF" Offset="1"/>
+                    </LinearGradientBrush>
+                  </Border.Background>
+                  <Path Data="M0,0 L0,17 L14,8.5 Z" Fill="White" Stroke="White" StrokeThickness="2" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <Border Canvas.Left="130" Canvas.Top="43" Width="34" Height="28" CornerRadius="7" Background="#95E3D6" BorderBrush="#1E2334" BorderThickness="2">
+                  <TextBlock Text="中" FontWeight="Bold" FontSize="16" Foreground="#1F4350" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <Path Fill="#C4BBFF" Data="M174,3 Q175,12 183,12 Q175,13 174,22 Q173,13 165,12 Q173,11 174,3 M68,53 Q69,59 75,60 Q69,61 68,66 Q67,61 61,60 Q67,59 68,53"/>
+              </Canvas>
+              <TextBlock Text="将电影拖到这里" FontWeight="DemiBold" FontSize="21" HorizontalAlignment="Center"/>
+              <TextBlock Text="支持 MP4、MKV、MOV 等视频，也可直接翻译日文 SRT" FontSize="13" Margin="0,6,0,17" Foreground="#ACACC3" HorizontalAlignment="Center"/>
+              <Button x:Name="Pick" HorizontalAlignment="Center" Width="132" Height="37" Padding="0" Style="{StaticResource Action}">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8E5;" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                  <TextBlock Text="选择文件"/>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </Grid>
+          <Grid x:Name="TaskPanel" Visibility="Collapsed" Margin="28,20">
+            <Grid.RowDefinitions><RowDefinition Height="50"/><RowDefinition Height="20"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <DockPanel VerticalAlignment="Center">
+              <Border Width="44" Height="44" CornerRadius="10" Background="#383359" DockPanel.Dock="Left" Margin="0,0,13,0">
+                <TextBlock Name="FileIcon" FontFamily="Segoe MDL2 Assets" Foreground="#C7C0FF" Text="&#xE714;" FontSize="21" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+              </Border>
+              <Button x:Name="Change" Content="更换文件" DockPanel.Dock="Right" Style="{StaticResource Flat}" Margin="15,0,0,0" VerticalAlignment="Center"/>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="FileName" FontSize="16" FontWeight="DemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="Meta" Foreground="{StaticResource Hint}" Margin="0,4,0,0" FontSize="12"/>
+              </StackPanel>
+            </DockPanel>
+            <Border Grid.Row="1" Height="1" Background="#22CCC8FF"/>
+            <StackPanel Grid.Row="2" VerticalAlignment="Center">
+              <DockPanel>
+                <TextBlock Name="Pct" DockPanel.Dock="Right" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Accent}" FontFamily="Segoe UI"/>
+                <TextBlock Name="Stage" FontSize="17" FontWeight="DemiBold" TextTrimming="CharacterEllipsis"/>
+              </DockPanel>
+              <Grid Name="Progress" Margin="0,15,0,12" Height="7">
+                <Border Background="#3F4055" CornerRadius="4"/>
+                <Border x:Name="Fill" Background="{StaticResource Primary}" HorizontalAlignment="Left" CornerRadius="4"/>
+              </Grid>
+              <TextBlock x:Name="Detail" VerticalAlignment="Center" Margin="0,5,0,0" FontSize="13" Foreground="#B8BACF" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" MaxHeight="42"/>
+            </StackPanel>
+          </Grid>
+        </Grid>
+        <Border x:Name="Options" Grid.Row="3" Background="#1C1E29" Margin="29,0" BorderBrush="#2F3241" BorderThickness="1" CornerRadius="14" Padding="21,0">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*"/><RowDefinition Height="1"/><RowDefinition Height="*"/>
+              <RowDefinition Height="1"/><RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock Text="&#xE7F0;" FontFamily="Segoe MDL2 Assets" FontSize="17" Foreground="#A69BF5" VerticalAlignment="Center" Margin="0,0,13,0"/>
+              <TextBlock Text="字幕样式"/>
+            </StackPanel>
+            <Border Background="#13151F" BorderBrush="#303244" BorderThickness="1" Padding="3" CornerRadius="9" Width="226" HorizontalAlignment="Right" Height="40">
+              <UniformGrid Rows="1">
+                <RadioButton x:Name="Chinese" Content="简体中文" IsChecked="True"/>
+                <RadioButton x:Name="Both" Content="中日双语" ToolTip="上方显示中文，下方保留日文原文"/>
+              </UniformGrid>
+            </Border>
+            <Border Grid.Row="1" Background="#323442"/>
+            <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock Text="&#xE767;" FontFamily="Segoe MDL2 Assets" FontSize="17" Foreground="#A69BF5" VerticalAlignment="Center" Margin="0,0,13,0"/>
+              <TextBlock Text="原声音轨"/>
+            </StackPanel>
+            <Button Name="Tracks" Grid.Row="2" Style="{StaticResource Flat}" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="8" Foreground="#CACCDC">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="TrackText" Text="自动选择日语音轨"/>
+                <TextBlock x:Name="Chevron" FontFamily="Segoe MDL2 Assets" Text="&#xE70D;" Margin="11,0,0,0" VerticalAlignment="Center" FontSize="11"/>
+              </StackPanel>
+            </Button>
+            <Border Grid.Row="3" Background="#323442"/>
+            <DockPanel Grid.Row="4" VerticalAlignment="Center">
+              <TextBlock DockPanel.Dock="Left" Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="17" Foreground="#A69BF5" VerticalAlignment="Center" Margin="0,0,13,0"/>
+              <TextBlock DockPanel.Dock="Left" Text="保存位置" VerticalAlignment="Center" Margin="0,0,25,0"/>
+              <Button x:Name="Browse" Style="{StaticResource Flat}" Content="更改" Margin="8,0,-5,0" DockPanel.Dock="Right" ToolTip="选择字幕保存目录"/>
+              <TextBlock x:Name="FolderName" Text="与原文件相同" Foreground="#C4C7D8" TextAlignment="Right" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+            </DockPanel>
+          </Grid>
+        </Border>
+        <Grid Grid.Row="4" Margin="30,0">
+          <StackPanel x:Name="BottomHint" VerticalAlignment="Center">
+            <TextBlock Name="FootMain" Text="SRT 字幕  ·  UTF-8" FontSize="13" Foreground="#C2C5D5"/>
+            <TextBlock Name="FootSub" Text="仅在本机处理，保留原视频和已有字幕" FontSize="12" Foreground="#9398AE" Margin="0,5,0,0"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button x:Name="Extra" Margin="0,0,9,0" Visibility="Collapsed" Padding="11,9" Content="另存双语"/>
+            <Button x:Name="Locate" Margin="0,0,9,0" Visibility="Collapsed" Padding="11,9" Content="打开目录"/>
+            <Button x:Name="Start" Style="{StaticResource Action}" MinWidth="162" Height="44" FontSize="15" IsEnabled="False">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="GoIcon" Text="&#xE945;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,9,0" FontSize="16"/>
+                <TextBlock x:Name="GoText" Text="开始生成"/>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Grid>
+    </Border>
+  </Viewbox>
+</Window>

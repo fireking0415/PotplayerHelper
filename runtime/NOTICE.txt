@@ -1,0 +1,26 @@
+The following upstream binaries and model weights are installed locally.
+They are not included in the Git repository.
+
+FFmpeg 9.0.2 essentials from www.gyan.dev, installed via imageio-ffmpeg 0.8.2
+https://pypi.org/project/imageio-ffmpeg/0.8.2/
+https://www.gyan.dev/ffmpeg/builds/
+https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
+Run ffmpeg.exe -L for the binary's license information.
+The imageio-ffmpeg wrapper license is included separately.
+
+llama.cpp b13435, Windows x64 Vulkan
+https://github.com/ggml-org/llama.cpp/releases/tag/b13435
+https://github.com/ggml-org/llama.cpp/blob/b13435/LICENSE
+Official archive SHA-256 3944d9c22ea564b768eff65086dd701686912b9d4c4f88306dff6fe9c35fffc4
+
+Whisper large-v3-turbo (ggml-large-v3-turbo-q5_0.bin)
+https://huggingface.co/ggerganov/whisper.cpp
+https://github.com/openai/whisper/blob/main/LICENSE
+SHA-256 394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2
+Whisper executables and the speech detector are used from the existing PotPlayer installation.
+
+Tencent HY-MT1.5-1.8B-Q4_K_M.gguf
+https://huggingface.co/tencent/HY-MT1.5-1.8B-GGUF
+SHA-256 4383ac0c3c8e476de98ff979c2a3f069f8c4fb385e7860cf2d28da896cc477c7
+Tencent HY is licensed under the Tencent HY Community License Agreement, Copyright © 2025 Tencent. All Rights Reserved. The trademark rights of “Tencent HY” are owned by Tencent or its affiliate.
+The full model license and usage restrictions are included in models\HY-MT-LICENSE.txt.
